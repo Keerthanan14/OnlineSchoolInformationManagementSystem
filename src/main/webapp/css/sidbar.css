@@ -1,0 +1,146 @@
+@charset "UTF-8";
+/* Sidebar Styles */
+        #sidebar {
+           width: 250px;
+           height: 100vh;
+           position: fixed;
+           top: 80px; /* Sidebar starts 80px from the top */
+           left: -250px; /* Sidebar hidden initially */
+           background: linear-gradient(to right, #1a1a2e, #25253a);
+           color: white;
+           transition: left 0.3s ease-in-out;
+           padding-top: 20px;
+           box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+           z-index:  1001;
+        }
+
+        #sidebar.active {
+            left: 0; /* Show sidebar when active */
+        }
+
+        /* Sidebar Links */
+        #sidebar ul {
+            padding: 0;
+            list-style-type: none;
+        }
+
+        #sidebar ul li {
+            border-bottom: 1px solid #34495e;
+            transition: background-color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        #sidebar ul li:hover {
+            padding-left: 25px; /* Shift items to the right */
+            cursor: pointer;
+            
+        }
+
+        #sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            display: block;
+            transition: color 0.3s ease;
+            padding-left: 15px;
+        }
+
+        #sidebar ul li a:hover {
+            color: #f39c12;
+          
+        }
+
+        /* Profile Image Styles */
+        #profilePhoto {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 15px;
+            object-fit: cover;
+            border: 3px solid #3498db; /* Light blue border */
+        }
+
+        /* Profile Section */
+        .profile-section {
+            text-align: center;
+            border-radius: 5px;
+            margin-top: 10px;
+            margin:10px 50px;
+        }
+
+        /* Hamburger Icon */
+        #sidebarToggle {
+            font-size: 30px;
+            cursor: pointer;
+            color: #2c3e50;
+            position: fixed;
+            top: 80px; /* Match sidebar top position */
+            left: 204px;
+            z-index: 1002;
+            background: white;
+            padding: 5px 10px;
+            border-radius : 0 0 0 15px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            transition: left 0.3s ease-in-out;
+        }
+
+        /* Move menu button when sidebar is active */
+        #sidebar.active ~ #sidebarToggle {
+            left: 250px; /* Move button right by 250px */
+             background: white;
+            
+        }
+
+		#sidebarToggle:hover{
+		 color: #f39c12; 
+		}
+
+
+        /* Shift content when sidebar is open */
+        #sidebar.active ~ .content {
+            margin-left: 250px;
+        }
+
+    
+        #sidebar ul li a {
+            position: relative;
+            padding:8px;
+            padding-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #sidebar ul li a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 5px;
+            height: 20px;
+            background-color: #fff;
+            border-radius: 2px;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #sidebar ul li:hover a::before {
+            opacity: 1;
+        }
+
+        #sidebar ul li a.active {
+		    color: #f39c12; /* Highlighted text color */
+		    font-weight: bold;
+		}
+		
+		#sidebar ul li.hover-effect {
+		    padding-left: 25px;
+		}
+        /* Sidebar Heading */
+        .dashboard {
+            color: #f39c12; /* Heading color: gold */
+            font-size: 24px;
+            text-align: center;
+        }
+       
+         .content{
+	     transition: left 0.3s ease-in-out;
+	    }
